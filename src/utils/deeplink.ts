@@ -17,10 +17,9 @@ export function getMobileOS(): MobileOS {
 
 // 스토어 URL
 // 안드로이드: 패키지명으로 바로 생성 가능
-const ANDROID_STORE_URL =
+export const ANDROID_STORE_URL =
   'https://play.google.com/store/apps/details?id=com.idiotfrogs.memoryseal'
-// iOS: 앱스토어 등록 후 실제 앱 ID(idXXXXXXXXXX)로 교체하세요
-const IOS_STORE_URL = 'https://apps.apple.com/app/idXXXXXXXXXX'
+export const IOS_STORE_URL = 'https://apps.apple.com/kr/app/id6758045170'
 // 데스크탑 등 기타 환경에서 기본으로 보낼 스토어(원하면 변경)
 const DEFAULT_STORE_URL = ANDROID_STORE_URL
 

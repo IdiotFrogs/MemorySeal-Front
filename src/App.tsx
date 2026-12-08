@@ -1,8 +1,14 @@
 import { useEffect, useState, type CSSProperties } from 'react'
 import './index.css'
-import { openAppOrStore, getLinkParams, getMobileOS } from './utils/deeplink'
+import { QRCodeSVG } from 'qrcode.react'
+import {
+  openAppOrStore,
+  getLinkParams,
+  getMobileOS,
+  ANDROID_STORE_URL,
+  IOS_STORE_URL,
+} from './utils/deeplink'
 import { logVisitSharedWeb } from './utils/analytics'
-import qrImage from './images/qr.png'
 import googlePlayBadge from './images/google-play.png'
 import appStoreBadge from './images/app-store.png'
 import leafBottomLeft from './images/leaf-a.svg'
@@ -19,6 +25,7 @@ const TICKET_WIDTH = 325
 const TICKET_HEIGHT = 398
 const CODE_BLOCK_TOP = 204.6
 const COPY_BUTTON_TOP = 279
+const QR_SIZE = 143
 
 function App() {
   // URL 파라미터: code(UI 표시), action/capsuleId(앱에 전달)
@@ -119,24 +126,24 @@ function App() {
 
       <div className="mt-[35px] flex w-[325px] items-center gap-[20px] px-[4px]">
         <span className="lineImage h-[7px] flex-1" />
-        <button
-          type="button"
-          onClick={goToApp}
-          className="shrink-0 cursor-pointer text-[16px] leading-[1.6] font-bold whitespace-nowrap text-[#1A1A1A]"
-        >
+        <span className="shrink-0 text-[16px] leading-[1.6] font-bold whitespace-nowrap text-[#1A1A1A]">
           메실 설치하러가기
-        </button>
+        </span>
         <span className="lineImage h-[7px] flex-1" />
       </div>
 
       <div className="mt-[22px] flex w-[325px] items-center gap-[12px]">
         <QRCardComponent
+          storeUrl={ANDROID_STORE_URL}
+          qrAlt="Google Play 메실 설치 QR 코드"
           badge={googlePlayBadge}
           badgeAlt="Google Play에서 다운로드"
           badgeWidth={99}
           badgeHeight={22}
         />
         <QRCardComponent
+          storeUrl={IOS_STORE_URL}
+          qrAlt="App Store 메실 설치 QR 코드"
           badge={appStoreBadge}
           badgeAlt="App Store에서 다운로드"
           badgeWidth={53}
@@ -234,11 +241,15 @@ const Sparkle = ({
 )
 
 const QRCardComponent = ({
+  storeUrl,
+  qrAlt,
   badge,
   badgeAlt,
   badgeWidth,
   badgeHeight,
 }: {
+  storeUrl: string
+  qrAlt: string
   badge: string
   badgeAlt: string
   badgeWidth: number
@@ -246,11 +257,13 @@ const QRCardComponent = ({
 }) => {
   return (
     <div className="flex flex-1 flex-col items-center gap-[8px] rounded-[10px] bg-white py-[12px]">
-      <img
-        src={qrImage}
-        alt="메실 앱 설치 QR 코드"
-        width={143}
-        height={143}
+      <QRCodeSVG
+        value={storeUrl}
+        size={QR_SIZE}
+        marginSize={1}
+        title={qrAlt}
+        role="img"
+        aria-label={qrAlt}
         className="size-[143px]"
       />
       <div className="flex h-[30px] items-center justify-center">
